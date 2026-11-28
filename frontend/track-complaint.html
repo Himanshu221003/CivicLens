@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Complaint – CivicLens</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <div id="navbarContainer"></div>
+
+  <main class="flex-grow-1 py-5">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-lg-8 text-center">
+          <span class="cl-hero-pill mb-2"><i class="fa-solid fa-magnifying-glass-location"></i> Public Status Lookup</span>
+          <h2 class="fw-bold mt-2">Track Your Civic Complaint</h2>
+          <p class="text-muted">Enter your unique Complaint ID (e.g. <code>CIV-2026-000001</code>) to inspect live progress and timeline updates.</p>
+
+          <form id="trackForm" class="d-flex gap-2 mt-3 mx-auto" style="max-width: 520px;">
+            <input type="text" id="trackCodeInput" class="form-control form-control-lg text-uppercase" placeholder="CIV-2026-000001" required>
+            <button type="submit" id="trackBtn" class="btn btn-cl-primary px-4">
+              Track
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div id="trackAlert" class="alert alert-warning d-none mx-auto" style="max-width: 780px;"></div>
+
+      <div id="trackResult" class="d-none">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="cl-card p-4 mb-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                  <span class="badge bg-primary-subtle text-primary fw-bold mb-1" id="resCode"></span>
+                  <h4 class="fw-bold mb-1" id="resTitle"></h4>
+                  <div class="small text-muted" id="resMeta"></div>
+                </div>
+                <div class="d-flex flex-wrap gap-2" id="resBadges"></div>
+              </div>
+              <p class="text-secondary mb-3" id="resDescription"></p>
+              <div class="row g-2 small bg-light p-3 rounded-3 border">
+                <div class="col-sm-6"><strong>Department:</strong> <span id="resDept"></span></div>
+                <div class="col-sm-6"><strong>Assigned Worker:</strong> <span id="resWorker"></span></div>
+                <div class="col-sm-6"><strong>SLA Deadline:</strong> <span id="resDeadline"></span></div>
+                <div class="col-sm-6"><strong>Citizen Supporters:</strong> <span id="resSupporters"></span></div>
+              </div>
+              <div class="mt-3 d-flex gap-2">
+                <a id="openFullDetailsLink" href="#" class="btn btn-cl-outline btn-sm">
+                  <i class="fa-solid fa-up-right-from-square me-1"></i>Open Full Portal View
+                </a>
+              </div>
+            </div>
+
+            <div class="cl-card p-4">
+              <h5 class="fw-bold mb-3"><i class="fa-solid fa-timeline text-primary me-2"></i>Status Timeline</h5>
+              <div class="cl-timeline" id="resTimeline"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="cl-card p-4 mb-4">
+              <h6 class="fw-bold mb-2"><i class="fa-solid fa-location-dot text-primary me-2"></i>Location</h6>
+              <p class="small text-muted mb-2" id="resAddress"></p>
+              <div id="trackMap" class="cl-map" style="height: 280px;"></div>
+            </div>
+            <div class="cl-card p-4" id="resImagesCard">
+              <h6 class="fw-bold mb-3"><i class="fa-regular fa-images text-primary me-2"></i>Evidence & Resolution Photos</h6>
+              <div class="cl-thumb-grid" id="resImagesGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footerContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/pages/track-complaint.js"></script>
+</body>
+</html>
